@@ -11,281 +11,281 @@ const REQUEST_URL = `https://api.open-meteo.com/v1/forecast?latitude=${LAT}&long
 const weatherData = {
 	"0": {
 		"day": {
-			"description": "Sunny",
+			"description": t('plugin.weatherPlugin.sunny'),
 			"image": "http://openweathermap.org/img/wn/01d@2x.png"
 		},
 		"night": {
-			"description": "Clear",
+			"description": t('plugin.weatherPlugin.clear'),
 			"image": "http://openweathermap.org/img/wn/01n@2x.png"
 		}
 	},
 	"1": {
 		"day": {
-			"description": "Mainly Sunny",
+			"description": t('plugin.weatherPlugin.mainlySunny'),
 			"image": "http://openweathermap.org/img/wn/01d@2x.png"
 		},
 		"night": {
-			"description": "Mainly Clear",
+			"description": t('plugin.weatherPlugin.mainlyClear'),
 			"image": "http://openweathermap.org/img/wn/01n@2x.png"
 		}
 	},
 	"2": {
 		"day": {
-			"description": "Partly Cloudy",
+			"description": t('plugin.weatherPlugin.partlyCloudy'),
 			"image": "http://openweathermap.org/img/wn/02d@2x.png"
 		},
 		"night": {
-			"description": "Partly Cloudy",
+			"description": t('plugin.weatherPlugin.partlyCloudy'),
 			"image": "http://openweathermap.org/img/wn/02n@2x.png"
 		}
 	},
 	"3": {
 		"day": {
-			"description": "Cloudy",
+			"description": t('plugin.weatherPlugin.cloudy'),
 			"image": "http://openweathermap.org/img/wn/03d@2x.png"
 		},
 		"night": {
-			"description": "Cloudy",
+			"description": t('plugin.weatherPlugin.cloudy'),
 			"image": "http://openweathermap.org/img/wn/03n@2x.png"
 		}
 	},
 	"45": {
 		"day": {
-			"description": "Foggy",
+			"description": t('plugin.weatherPlugin.foggy'),
 			"image": "http://openweathermap.org/img/wn/50d@2x.png"
 		},
 		"night": {
-			"description": "Foggy",
+			"description": t('plugin.weatherPlugin.foggy'),
 			"image": "http://openweathermap.org/img/wn/50n@2x.png"
 		}
 	},
 	"48": {
 		"day": {
-			"description": "Rime Fog",
+			"description": t('plugin.weatherPlugin.rimeFog'),
 			"image": "http://openweathermap.org/img/wn/50d@2x.png"
 		},
 		"night": {
-			"description": "Rime Fog",
+			"description": t('plugin.weatherPlugin.rimeFog'),
 			"image": "http://openweathermap.org/img/wn/50n@2x.png"
 		}
 	},
 	"51": {
 		"day": {
-			"description": "Light Drizzle",
+			"description": t('plugin.weatherPlugin.lightDrizzle'),
 			"image": "http://openweathermap.org/img/wn/09d@2x.png"
 		},
 		"night": {
-			"description": "Light Drizzle",
+			"description": t('plugin.weatherPlugin.lightDrizzle'),
 			"image": "http://openweathermap.org/img/wn/09n@2x.png"
 		}
 	},
 	"53": {
 		"day": {
-			"description": "Drizzle",
+			"description": t('plugin.weatherPlugin.drizzle'),
 			"image": "http://openweathermap.org/img/wn/09d@2x.png"
 		},
 		"night": {
-			"description": "Drizzle",
+			"description": t('plugin.weatherPlugin.drizzle'),
 			"image": "http://openweathermap.org/img/wn/09n@2x.png"
 		}
 	},
 	"55": {
 		"day": {
-			"description": "Heavy Drizzle",
+			"description": t('plugin.weatherPlugin.heavyDrizzle'),
 			"image": "http://openweathermap.org/img/wn/09d@2x.png"
 		},
 		"night": {
-			"description": "Heavy Drizzle",
+			"description": t('plugin.weatherPlugin.heavyDrizzle'),
 			"image": "http://openweathermap.org/img/wn/09n@2x.png"
 		}
 	},
 	"56": {
 		"day": {
-			"description": "Light Freezing Drizzle",
+			"description": t('plugin.weatherPlugin.lightFreezingDrizzle'),
 			"image": "http://openweathermap.org/img/wn/09d@2x.png"
 		},
 		"night": {
-			"description": "Light Freezing Drizzle",
+			"description": t('plugin.weatherPlugin.lightFreezingDrizzle'),
 			"image": "http://openweathermap.org/img/wn/09n@2x.png"
 		}
 	},
 	"57": {
 		"day": {
-			"description": "Freezing Drizzle",
+			"description": t('plugin.weatherPlugin.freezingDrizzle'),
 			"image": "http://openweathermap.org/img/wn/09d@2x.png"
 		},
 		"night": {
-			"description": "Freezing Drizzle",
+			"description": t('plugin.weatherPlugin.freezingDrizzle'),
 			"image": "http://openweathermap.org/img/wn/09n@2x.png"
 		}
 	},
 	"61": {
 		"day": {
-			"description": "Light Rain",
+			"description": t('plugin.weatherPlugin.lightRain'),
 			"image": "http://openweathermap.org/img/wn/10d@2x.png"
 		},
 		"night": {
-			"description": "Light Rain",
+			"description": t('plugin.weatherPlugin.lightRain'),
 			"image": "http://openweathermap.org/img/wn/10n@2x.png"
 		}
 	},
 	"63": {
 		"day": {
-			"description": "Rain",
+			"description": t('plugin.weatherPlugin.rain'),
 			"image": "http://openweathermap.org/img/wn/10d@2x.png"
 		},
 		"night": {
-			"description": "Rain",
+			"description": t('plugin.weatherPlugin.rain'),
 			"image": "http://openweathermap.org/img/wn/10n@2x.png"
 		}
 	},
 	"65": {
 		"day": {
-			"description": "Heavy Rain",
+			"description": t('plugin.weatherPlugin.heavyRain'),
 			"image": "http://openweathermap.org/img/wn/10d@2x.png"
 		},
 		"night": {
-			"description": "Heavy Rain",
+			"description": t('plugin.weatherPlugin.heavyRain'),
 			"image": "http://openweathermap.org/img/wn/10n@2x.png"
 		}
 	},
 	"66": {
 		"day": {
-			"description": "Light Freezing Rain",
+			"description": t('plugin.weatherPlugin.lightFreezingRain'),
 			"image": "http://openweathermap.org/img/wn/10d@2x.png"
 		},
 		"night": {
-			"description": "Light Freezing Rain",
+			"description": t('plugin.weatherPlugin.lightFreezingRain'),
 			"image": "http://openweathermap.org/img/wn/10n@2x.png"
 		}
 	},
 	"67": {
 		"day": {
-			"description": "Freezing Rain",
+			"description": t('plugin.weatherPlugin.freezingRain'),
 			"image": "http://openweathermap.org/img/wn/10d@2x.png"
 		},
 		"night": {
-			"description": "Freezing Rain",
+			"description": t('plugin.weatherPlugin.freezingRain'),
 			"image": "http://openweathermap.org/img/wn/10n@2x.png"
 		}
 	},
 	"71": {
 		"day": {
-			"description": "Light Snow",
+			"description": t('plugin.weatherPlugin.lightSnow'),
 			"image": "http://openweathermap.org/img/wn/13d@2x.png"
 		},
 		"night": {
-			"description": "Light Snow",
+			"description": t('plugin.weatherPlugin.lightSnow'),
 			"image": "http://openweathermap.org/img/wn/13n@2x.png"
 		}
 	},
 	"73": {
 		"day": {
-			"description": "Snow",
+			"description": t('plugin.weatherPlugin.snow'),
 			"image": "http://openweathermap.org/img/wn/13d@2x.png"
 			},
 		"night": {
-			"description": "Snow",
+			"description": t('plugin.weatherPlugin.snow'),
 			"image": "http://openweathermap.org/img/wn/13n@2x.png"
 		}
 	},
 	"75": {
 		"day": {
-			"description": "Heavy Snow",
+			"description": t('plugin.weatherPlugin.heavySnow'),
 			"image": "http://openweathermap.org/img/wn/13d@2x.png"
 		},
 		"night": {
-			"description": "Heavy Snow",
+			"description": t('plugin.weatherPlugin.heavySnow'),
 			"image": "http://openweathermap.org/img/wn/13n@2x.png"
 		}
 	},
 	"77": {
 		"day": {
-			"description": "Snow Grains",
+			"description": t('plugin.weatherPlugin.snowGrains'),
 			"image": "http://openweathermap.org/img/wn/13d@2x.png"
 		},
 		"night": {
-			"description": "Snow Grains",
+			"description":t('plugin.weatherPlugin.snowGrains'),
 			"image": "http://openweathermap.org/img/wn/13n@2x.png"
 		}
 	},
 	"80": {
 		"day": {
-			"description": "Light Showers",
+			"description": t('plugin.weatherPlugin.lightShowers'),
 			"image": "http://openweathermap.org/img/wn/09d@2x.png"
 		},
 		"night": {
-			"description": "Light Showers",
+			"description": t('plugin.weatherPlugin.lightShowers'),
 			"image": "http://openweathermap.org/img/wn/09n@2x.png"
 		}
 	},
 	"81": {
 		"day": {
-			"description": "Showers",
+			"description": t('plugin.weatherPlugin.showers'),
 			"image": "http://openweathermap.org/img/wn/09d@2x.png"
 		},
 		"night": {
-			"description": "Showers",
+			"description": t('plugin.weatherPlugin.showers'),
 			"image": "http://openweathermap.org/img/wn/09n@2x.png"
 		}
 	},
 	"82": {
 		"day": {
-			"description": "Heavy Showers",
+			"description": t('plugin.weatherPlugin.heavyShowers'),
 			"image": "http://openweathermap.org/img/wn/09d@2x.png"
 		},
 		"night": {
-			"description": "Heavy Showers",
+			"description": t('plugin.weatherPlugin.heavyShowers'),
 			"image": "http://openweathermap.org/img/wn/09n@2x.png"
 		}
 	},
 	"85": {
 		"day": {
-			"description": "Light Snow Showers",
+			"description": t('plugin.weatherPlugin.lightSnowShowers'),
 			"image": "http://openweathermap.org/img/wn/13d@2x.png"
 		},
 		"night": {
-			"description": "Light Snow Showers",
+			"description": t('plugin.weatherPlugin.lightSnowShowers'),
 			"image": "http://openweathermap.org/img/wn/13n@2x.png"
 		}
 	},
 	"86": {
 		"day": {
-			"description": "Snow Showers",
+			"description": t('plugin.weatherPlugin.snowShowers'),
 			"image": "http://openweathermap.org/img/wn/13d@2x.png"
 		},
 		"night": {
-			"description": "Snow Showers",
+			"description": t('plugin.weatherPlugin.snowShowers'),
 			"image": "http://openweathermap.org/img/wn/13n@2x.png"
 		}
 	},
 	"95": {
 		"day": {
-			"description": "Thunderstorm",
+			"description": t('plugin.weatherPlugin.thunderstorms'),
 			"image": "http://openweathermap.org/img/wn/11d@2x.png"
 		},
 		"night": {
-			"description": "Thunderstorm",
+			"description": t('plugin.weatherPlugin.thunderstorms'),
 			"image": "http://openweathermap.org/img/wn/11n@2x.png"
 		}
 	},
 	"96": {
 		"day": {
-			"description": "Light Thunderstorms With Hail",
+			"description": t('plugin.weatherPlugin.lightThunderstormsWithHail'),
 			"image": "http://openweathermap.org/img/wn/11d@2x.png"
 		},
 		"night": {
-			"description": "Light Thunderstorms With Hail",
+			"description": t('plugin.weatherPlugin.lightThunderstormsWithHail'),
 			"image": "http://openweathermap.org/img/wn/11n@2x.png"
 		}
 	},
 	"99": {
 		"day": {
-			"description": "Thunderstorm With Hail",
+			"description":t('plugin.weatherPlugin.thunderstormsWithHail'),
 			"image": "http://openweathermap.org/img/wn/11d@2x.png"
 		},
 		"night": {
-			"description": "Thunderstorm With Hail",
+			"description": t('plugin.weatherPlugin.thunderstormsWithHail'),
 			"image": "http://openweathermap.org/img/wn/11n@2x.png"
 		}
 	}
@@ -317,18 +317,18 @@ function initializeWeatherData(data) {
 
 	let tooltipContent = `<table class='text-left'>
                 <tr>
-                    <td class='text-bold' style='padding-right: 20px;'>Pressure:</td>
-                    <td>${data.current.pressure_msl} ${data.current_units.pressure_msl} <span class='text-gray text-small'>(${data.current.relative_humidity_2m}% humidity)</span></td>
+                    <td class='text-bold' style='padding-right: 20px;'>${t('plugin.weatherPlugin.pressure')}:</td>
+                    <td>${data.current.pressure_msl} ${data.current_units.pressure_msl} <span class='text-gray text-small'>(${data.current.relative_humidity_2m}% ${t('plugin.weatherPlugin.humidity')})</span></td>
                 </tr>
                 <tr>
-                    <td class='text-bold'>Wind:</td>
+                    <td class='text-bold'>${t('plugin.weatherPlugin.wind')}:</td>
                     <td>${data.current.wind_speed_10m} ${data.current_units.wind_speed_10m} <span class='text-gray text-small'>(${windDirection})</span></td>
                 </tr>
             </table>`;
     let $serverInfoContainer = $('.dashboard-panel .panel-100-real .dashboard-panel-plugin-content');
     let weatherPanel = $(`
         <div id="weather-plugin" class="flex-container flex-center tooltip hide-phone hover-brighten br-15" style="height: 48px;padding-right: 10px;" data-tooltip="${tooltipContent}" data-tooltip-placement="bottom">
-            <img id="weatherImage" src="" alt="Weather Image" width="48px" height="48px">
+            <img id="weatherImage" src="" alt="${t('plugin.weatherPlugin.weatherImage')}" width="48px" height="48px">
             <span class="color-4 m-0" style="font-size: 32px;padding-bottom:2px;font-weight: 100;">${data.current.temperature_2m}${data.current_units.temperature_2m}</span><br>
         </div>
     `);
@@ -365,7 +365,18 @@ function initializeWeatherData(data) {
 
 
 function degreesToDirection(degrees) {
-    const directions = ['North', 'North-East', 'East', 'South-East', 'South', 'South-West', 'West', 'North-West', 'North'];
+    // const directions = ['North', 'North-East', 'East', 'South-East', 'South', 'South-West', 'West', 'North-West', 'North'];
+		const directions = [
+				t('plugin.weatherPlugin.north'),
+				t('plugin.weatherPlugin.northEast'),
+				t('plugin.weatherPlugin.east'),
+				t('plugin.weatherPlugin.southEast'),
+				t('plugin.weatherPlugin.south'),
+				t('plugin.weatherPlugin.southWest'),
+				t('plugin.weatherPlugin.west'),
+				t('plugin.weatherPlugin.northWest'),
+				t('plugin.weatherPlugin.north')
+			];
     const index = Math.round((degrees % 360) / 45);
     return directions[index];
 }
