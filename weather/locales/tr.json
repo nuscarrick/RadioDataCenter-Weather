@@ -42,7 +42,8 @@
       "south": "Güney",
       "southWest": "Güneybatı",
       "west": "Batı",
-      "northWest": "Kuzeybatı"
+      "northWest": "Kuzeybatı",
+      "dataSource": "Veri: Open-Meteo"
     }
   }
 }

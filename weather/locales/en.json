@@ -42,7 +42,8 @@
       "south": "South",
       "southWest": "South-West",
       "west": "West",
-      "northWest": "North-West"
+      "northWest": "North-West",
+      "dataSource": "Data: Open-Meteo"
     }
   }
 }

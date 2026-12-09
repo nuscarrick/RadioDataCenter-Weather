@@ -343,6 +343,9 @@ function initializeWeatherData(data) {
                     <td class='text-bold'>${t('plugin.weatherPlugin.wind')}:</td>
                     <td>${data.current.wind_speed_10m} ${data.current_units.wind_speed_10m} <span class='text-gray text-small'>(${windDirection})</span></td>
                 </tr>
+                <tr>
+                    <td colspan='2' class='text-gray text-small' style='padding-top: 6px;'>${t('plugin.weatherPlugin.dataSource')}</td>
+                </tr>
             </table>`;
     let $serverInfoContainer = $('.dashboard-panel .panel-100-real .dashboard-panel-plugin-content');
     let weatherPanel = $(`
