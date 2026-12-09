@@ -1,13 +1,14 @@
 /**
  * WEATHER PLUGIN FOR FM-DX WEBSERVER
  * Author: NoobishSVK
- * Used API: https://open-meteo.com/
+ * Data: https://open-meteo.com/, fetched by the tuner (weather/frontend_server.js) and read from the tuner
  * Icons: Font Awesome (shipped with the tuner, no external request; was OpenWeatherMap images over http)
  */
 
-const LAT = localStorage.getItem('qthLatitude');
-const LON = localStorage.getItem('qthLongitude');
-const REQUEST_URL = `https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LON}&current=temperature_2m,relative_humidity_2m,is_day,weather_code,pressure_msl,wind_speed_10m,wind_direction_10m${localStorage.getItem('imperialUnits') === 'true' ? '&temperature_unit=fahrenheit&wind_speed_unit=mph' : ''}`;
+// Written by the tuner every quarter hour (weather/frontend_server.js), so the browser does not contact
+// Open-Meteo itself. Relative to the page, so it also works under /app.
+const WEATHER_FILE = new URL('js/plugins/weather/current.json', window.location.href);
+const RETRY_MS = 60 * 1000;
 const weatherData = {
 	"0": {
 		"day": {
@@ -295,17 +296,35 @@ $( document ).ready(function() {
     getWeatherData();
 });
 
+// The tuner stores metric values; users who chose imperial units get them converted here.
+function toUserUnits(data) {
+    if (localStorage.getItem('imperialUnits') !== 'true') return data;
+    const current = { ...data.current };
+    const units = { ...data.current_units };
+    if (typeof current.temperature_2m === 'number' && units.temperature_2m === '°C') {
+        current.temperature_2m = Math.round((current.temperature_2m * 9 / 5 + 32) * 10) / 10;
+        units.temperature_2m = '°F';
+    }
+    if (typeof current.wind_speed_10m === 'number' && units.wind_speed_10m === 'km/h') {
+        current.wind_speed_10m = Math.round(current.wind_speed_10m * 0.621371 * 10) / 10;
+        units.wind_speed_10m = 'mph';
+    }
+    return { ...data, current, current_units: units };
+}
+
 function getWeatherData() {
+    const url = new URL(WEATHER_FILE);
+    url.searchParams.set('t', Date.now()); // always the latest file, not a cached one
     $.ajax({
-        url: REQUEST_URL,
+        url: url.href,
         method: 'GET',
         dataType: 'json',
         success: function(data) {
-            //console.log(data); // For demonstration purposes, logging the data to console
-            initializeWeatherData(data);
+            if (data && data.current && data.current_units) initializeWeatherData(toUserUnits(data));
         },
-        error: function(xhr, status, error) {
-            console.error('Error fetching data:', error);
+        error: function() {
+            // Not there yet (the tuner fetches it shortly after start): try again in a minute.
+            setTimeout(getWeatherData, RETRY_MS);
         }
     });
 }
@@ -382,7 +401,8 @@ function degreesToDirection(degrees) {
 function scheduleNextUpdate() {
     const now = new Date();
     const minutes = now.getMinutes();
-    const initialDelay = (15 - (minutes % 15)) * 60 * 1000;
+    // 30 s after the quarter hour, when the tuner has written the new file.
+    const initialDelay = (15 - (minutes % 15)) * 60 * 1000 - now.getSeconds() * 1000 + 30 * 1000;
 
     setTimeout(() => {
         getWeatherData();
