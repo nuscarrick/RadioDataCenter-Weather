@@ -2,7 +2,7 @@
  * WEATHER PLUGIN FOR FM-DX WEBSERVER
  * Author: NoobishSVK
  * Used API: https://open-meteo.com/
- * Icons: OpenWeatherMap
+ * Icons: Font Awesome (shipped with the tuner, no external request; was OpenWeatherMap images over http)
  */
 
 const LAT = localStorage.getItem('qthLatitude');
@@ -12,281 +12,281 @@ const weatherData = {
 	"0": {
 		"day": {
 			"description": t('plugin.weatherPlugin.sunny'),
-			"image": "http://openweathermap.org/img/wn/01d@2x.png"
+			"icon": "fa-sun"
 		},
 		"night": {
 			"description": t('plugin.weatherPlugin.clear'),
-			"image": "http://openweathermap.org/img/wn/01n@2x.png"
+			"icon": "fa-moon"
 		}
 	},
 	"1": {
 		"day": {
 			"description": t('plugin.weatherPlugin.mainlySunny'),
-			"image": "http://openweathermap.org/img/wn/01d@2x.png"
+			"icon": "fa-sun"
 		},
 		"night": {
 			"description": t('plugin.weatherPlugin.mainlyClear'),
-			"image": "http://openweathermap.org/img/wn/01n@2x.png"
+			"icon": "fa-moon"
 		}
 	},
 	"2": {
 		"day": {
 			"description": t('plugin.weatherPlugin.partlyCloudy'),
-			"image": "http://openweathermap.org/img/wn/02d@2x.png"
+			"icon": "fa-cloud-sun"
 		},
 		"night": {
 			"description": t('plugin.weatherPlugin.partlyCloudy'),
-			"image": "http://openweathermap.org/img/wn/02n@2x.png"
+			"icon": "fa-cloud-moon"
 		}
 	},
 	"3": {
 		"day": {
 			"description": t('plugin.weatherPlugin.cloudy'),
-			"image": "http://openweathermap.org/img/wn/03d@2x.png"
+			"icon": "fa-cloud"
 		},
 		"night": {
 			"description": t('plugin.weatherPlugin.cloudy'),
-			"image": "http://openweathermap.org/img/wn/03n@2x.png"
+			"icon": "fa-cloud"
 		}
 	},
 	"45": {
 		"day": {
 			"description": t('plugin.weatherPlugin.foggy'),
-			"image": "http://openweathermap.org/img/wn/50d@2x.png"
+			"icon": "fa-smog"
 		},
 		"night": {
 			"description": t('plugin.weatherPlugin.foggy'),
-			"image": "http://openweathermap.org/img/wn/50n@2x.png"
+			"icon": "fa-smog"
 		}
 	},
 	"48": {
 		"day": {
 			"description": t('plugin.weatherPlugin.rimeFog'),
-			"image": "http://openweathermap.org/img/wn/50d@2x.png"
+			"icon": "fa-smog"
 		},
 		"night": {
 			"description": t('plugin.weatherPlugin.rimeFog'),
-			"image": "http://openweathermap.org/img/wn/50n@2x.png"
+			"icon": "fa-smog"
 		}
 	},
 	"51": {
 		"day": {
 			"description": t('plugin.weatherPlugin.lightDrizzle'),
-			"image": "http://openweathermap.org/img/wn/09d@2x.png"
+			"icon": "fa-cloud-showers-heavy"
 		},
 		"night": {
 			"description": t('plugin.weatherPlugin.lightDrizzle'),
-			"image": "http://openweathermap.org/img/wn/09n@2x.png"
+			"icon": "fa-cloud-showers-heavy"
 		}
 	},
 	"53": {
 		"day": {
 			"description": t('plugin.weatherPlugin.drizzle'),
-			"image": "http://openweathermap.org/img/wn/09d@2x.png"
+			"icon": "fa-cloud-showers-heavy"
 		},
 		"night": {
 			"description": t('plugin.weatherPlugin.drizzle'),
-			"image": "http://openweathermap.org/img/wn/09n@2x.png"
+			"icon": "fa-cloud-showers-heavy"
 		}
 	},
 	"55": {
 		"day": {
 			"description": t('plugin.weatherPlugin.heavyDrizzle'),
-			"image": "http://openweathermap.org/img/wn/09d@2x.png"
+			"icon": "fa-cloud-showers-heavy"
 		},
 		"night": {
 			"description": t('plugin.weatherPlugin.heavyDrizzle'),
-			"image": "http://openweathermap.org/img/wn/09n@2x.png"
+			"icon": "fa-cloud-showers-heavy"
 		}
 	},
 	"56": {
 		"day": {
 			"description": t('plugin.weatherPlugin.lightFreezingDrizzle'),
-			"image": "http://openweathermap.org/img/wn/09d@2x.png"
+			"icon": "fa-cloud-showers-heavy"
 		},
 		"night": {
 			"description": t('plugin.weatherPlugin.lightFreezingDrizzle'),
-			"image": "http://openweathermap.org/img/wn/09n@2x.png"
+			"icon": "fa-cloud-showers-heavy"
 		}
 	},
 	"57": {
 		"day": {
 			"description": t('plugin.weatherPlugin.freezingDrizzle'),
-			"image": "http://openweathermap.org/img/wn/09d@2x.png"
+			"icon": "fa-cloud-showers-heavy"
 		},
 		"night": {
 			"description": t('plugin.weatherPlugin.freezingDrizzle'),
-			"image": "http://openweathermap.org/img/wn/09n@2x.png"
+			"icon": "fa-cloud-showers-heavy"
 		}
 	},
 	"61": {
 		"day": {
 			"description": t('plugin.weatherPlugin.lightRain'),
-			"image": "http://openweathermap.org/img/wn/10d@2x.png"
+			"icon": "fa-cloud-sun-rain"
 		},
 		"night": {
 			"description": t('plugin.weatherPlugin.lightRain'),
-			"image": "http://openweathermap.org/img/wn/10n@2x.png"
+			"icon": "fa-cloud-moon-rain"
 		}
 	},
 	"63": {
 		"day": {
 			"description": t('plugin.weatherPlugin.rain'),
-			"image": "http://openweathermap.org/img/wn/10d@2x.png"
+			"icon": "fa-cloud-sun-rain"
 		},
 		"night": {
 			"description": t('plugin.weatherPlugin.rain'),
-			"image": "http://openweathermap.org/img/wn/10n@2x.png"
+			"icon": "fa-cloud-moon-rain"
 		}
 	},
 	"65": {
 		"day": {
 			"description": t('plugin.weatherPlugin.heavyRain'),
-			"image": "http://openweathermap.org/img/wn/10d@2x.png"
+			"icon": "fa-cloud-sun-rain"
 		},
 		"night": {
 			"description": t('plugin.weatherPlugin.heavyRain'),
-			"image": "http://openweathermap.org/img/wn/10n@2x.png"
+			"icon": "fa-cloud-moon-rain"
 		}
 	},
 	"66": {
 		"day": {
 			"description": t('plugin.weatherPlugin.lightFreezingRain'),
-			"image": "http://openweathermap.org/img/wn/10d@2x.png"
+			"icon": "fa-cloud-sun-rain"
 		},
 		"night": {
 			"description": t('plugin.weatherPlugin.lightFreezingRain'),
-			"image": "http://openweathermap.org/img/wn/10n@2x.png"
+			"icon": "fa-cloud-moon-rain"
 		}
 	},
 	"67": {
 		"day": {
 			"description": t('plugin.weatherPlugin.freezingRain'),
-			"image": "http://openweathermap.org/img/wn/10d@2x.png"
+			"icon": "fa-cloud-sun-rain"
 		},
 		"night": {
 			"description": t('plugin.weatherPlugin.freezingRain'),
-			"image": "http://openweathermap.org/img/wn/10n@2x.png"
+			"icon": "fa-cloud-moon-rain"
 		}
 	},
 	"71": {
 		"day": {
 			"description": t('plugin.weatherPlugin.lightSnow'),
-			"image": "http://openweathermap.org/img/wn/13d@2x.png"
+			"icon": "fa-snowflake"
 		},
 		"night": {
 			"description": t('plugin.weatherPlugin.lightSnow'),
-			"image": "http://openweathermap.org/img/wn/13n@2x.png"
+			"icon": "fa-snowflake"
 		}
 	},
 	"73": {
 		"day": {
 			"description": t('plugin.weatherPlugin.snow'),
-			"image": "http://openweathermap.org/img/wn/13d@2x.png"
+			"icon": "fa-snowflake"
 			},
 		"night": {
 			"description": t('plugin.weatherPlugin.snow'),
-			"image": "http://openweathermap.org/img/wn/13n@2x.png"
+			"icon": "fa-snowflake"
 		}
 	},
 	"75": {
 		"day": {
 			"description": t('plugin.weatherPlugin.heavySnow'),
-			"image": "http://openweathermap.org/img/wn/13d@2x.png"
+			"icon": "fa-snowflake"
 		},
 		"night": {
 			"description": t('plugin.weatherPlugin.heavySnow'),
-			"image": "http://openweathermap.org/img/wn/13n@2x.png"
+			"icon": "fa-snowflake"
 		}
 	},
 	"77": {
 		"day": {
 			"description": t('plugin.weatherPlugin.snowGrains'),
-			"image": "http://openweathermap.org/img/wn/13d@2x.png"
+			"icon": "fa-snowflake"
 		},
 		"night": {
 			"description":t('plugin.weatherPlugin.snowGrains'),
-			"image": "http://openweathermap.org/img/wn/13n@2x.png"
+			"icon": "fa-snowflake"
 		}
 	},
 	"80": {
 		"day": {
 			"description": t('plugin.weatherPlugin.lightShowers'),
-			"image": "http://openweathermap.org/img/wn/09d@2x.png"
+			"icon": "fa-cloud-showers-heavy"
 		},
 		"night": {
 			"description": t('plugin.weatherPlugin.lightShowers'),
-			"image": "http://openweathermap.org/img/wn/09n@2x.png"
+			"icon": "fa-cloud-showers-heavy"
 		}
 	},
 	"81": {
 		"day": {
 			"description": t('plugin.weatherPlugin.showers'),
-			"image": "http://openweathermap.org/img/wn/09d@2x.png"
+			"icon": "fa-cloud-showers-heavy"
 		},
 		"night": {
 			"description": t('plugin.weatherPlugin.showers'),
-			"image": "http://openweathermap.org/img/wn/09n@2x.png"
+			"icon": "fa-cloud-showers-heavy"
 		}
 	},
 	"82": {
 		"day": {
 			"description": t('plugin.weatherPlugin.heavyShowers'),
-			"image": "http://openweathermap.org/img/wn/09d@2x.png"
+			"icon": "fa-cloud-showers-heavy"
 		},
 		"night": {
 			"description": t('plugin.weatherPlugin.heavyShowers'),
-			"image": "http://openweathermap.org/img/wn/09n@2x.png"
+			"icon": "fa-cloud-showers-heavy"
 		}
 	},
 	"85": {
 		"day": {
 			"description": t('plugin.weatherPlugin.lightSnowShowers'),
-			"image": "http://openweathermap.org/img/wn/13d@2x.png"
+			"icon": "fa-snowflake"
 		},
 		"night": {
 			"description": t('plugin.weatherPlugin.lightSnowShowers'),
-			"image": "http://openweathermap.org/img/wn/13n@2x.png"
+			"icon": "fa-snowflake"
 		}
 	},
 	"86": {
 		"day": {
 			"description": t('plugin.weatherPlugin.snowShowers'),
-			"image": "http://openweathermap.org/img/wn/13d@2x.png"
+			"icon": "fa-snowflake"
 		},
 		"night": {
 			"description": t('plugin.weatherPlugin.snowShowers'),
-			"image": "http://openweathermap.org/img/wn/13n@2x.png"
+			"icon": "fa-snowflake"
 		}
 	},
 	"95": {
 		"day": {
 			"description": t('plugin.weatherPlugin.thunderstorms'),
-			"image": "http://openweathermap.org/img/wn/11d@2x.png"
+			"icon": "fa-cloud-bolt"
 		},
 		"night": {
 			"description": t('plugin.weatherPlugin.thunderstorms'),
-			"image": "http://openweathermap.org/img/wn/11n@2x.png"
+			"icon": "fa-cloud-bolt"
 		}
 	},
 	"96": {
 		"day": {
 			"description": t('plugin.weatherPlugin.lightThunderstormsWithHail'),
-			"image": "http://openweathermap.org/img/wn/11d@2x.png"
+			"icon": "fa-cloud-bolt"
 		},
 		"night": {
 			"description": t('plugin.weatherPlugin.lightThunderstormsWithHail'),
-			"image": "http://openweathermap.org/img/wn/11n@2x.png"
+			"icon": "fa-cloud-bolt"
 		}
 	},
 	"99": {
 		"day": {
 			"description":t('plugin.weatherPlugin.thunderstormsWithHail'),
-			"image": "http://openweathermap.org/img/wn/11d@2x.png"
+			"icon": "fa-cloud-bolt"
 		},
 		"night": {
 			"description": t('plugin.weatherPlugin.thunderstormsWithHail'),
-			"image": "http://openweathermap.org/img/wn/11n@2x.png"
+			"icon": "fa-cloud-bolt"
 		}
 	}
 };
@@ -328,7 +328,7 @@ function initializeWeatherData(data) {
     let $serverInfoContainer = $('.dashboard-panel .panel-100-real .dashboard-panel-plugin-content');
     let weatherPanel = $(`
         <div id="weather-plugin" class="flex-container flex-center tooltip hide-phone hover-brighten br-15" style="height: 48px;padding-right: 10px;" data-tooltip="${tooltipContent}" data-tooltip-placement="bottom">
-            <img id="weatherImage" src="" alt="${t('plugin.weatherPlugin.weatherImage')}" width="48px" height="48px">
+            <i id="weatherImage" class="fa-solid color-4" role="img" aria-label="${t('plugin.weatherPlugin.weatherImage')}" style="font-size: 30px; width: 48px; text-align: center;"></i>
             <span class="color-4 m-0" style="font-size: 32px;padding-bottom:2px;font-weight: 100;">${data.current.temperature_2m}${data.current_units.temperature_2m}</span><br>
         </div>
     `);
@@ -343,24 +343,22 @@ function initializeWeatherData(data) {
     }
 
     // Determine if it's day or night
-    function getImageUrl(weatherCode) {
+    function getIconClass(weatherCode) {
         // Convert isDay to a number for comparison
         const isDayNumeric = parseInt(data.current.is_day); 
     
         if (weatherCode in weatherData) {
             const timeOfDay = isDayNumeric === 1 ? 'day' : 'night'; // Determine the time of day
             if (timeOfDay in weatherData[weatherCode]) {
-                return weatherData[weatherCode][timeOfDay].image;
+                return weatherData[weatherCode][timeOfDay].icon;
             }
         }
     }
     
 
-    // Get the image URL
-    const imageUrl = getImageUrl(data.current.weather_code);
-
-    // Set the image source
-    $('#weatherImage').attr('src', imageUrl);
+    // Font Awesome icon for the weather code (unknown code: no icon)
+    const iconClass = getIconClass(data.current.weather_code);
+    if (iconClass) $('#weatherImage').addClass(iconClass);
 }
 
 
